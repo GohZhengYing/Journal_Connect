@@ -1,21 +1,31 @@
 # Journal Connect
 
-Keep a photo journal of everyday moments and share it with your friends.
+Journal Connect is a platform for users to write their journals and post it online anytime anywhere.
+This was my attempt at creating a "social media" like website.
 
-- **My journal**: write dated entries with an optional photo, then edit or delete them.
-- **Feed**: entries from your friends, plus **Discover** for public journals.
-- **Friends**: search for people, send, accept and decline requests.
-- **Privacy**: a journal is either public or friends-only.
+## Sharing
+
+You can let your peers read your journals and share your experiences with others by adding them as friends. Your feed shows your friends' latest entries, and **Discover** shows public journals from people you may want to know.
+
+## Fully customizable posts
+
+Upload a photo to make your post look more interesting, you can edit your post whenever you want.
+
+## Privacy
+
+Each journal is either public or friends-only. Friends can always read each other's journals.
 
 The username `username` is a shared **demo account**. It can browse but not change anything, and the server enforces this.
 
-## Project layout
+## Project consists of 2 parts
 
-| Folder    | What it is                                                                  |
-| --------- | --------------------------------------------------------------------------- |
-| `client/` | React 18 + TypeScript app, built with Vite                                  |
-| `server/` | Express + TypeScript API on MongoDB (Mongoose)                              |
-| `brand/`  | The logo mark (SVG and 512px PNG)                                           |
+The project is split into client (front end) and server (back end).
+
+| Folder    | What it is                                     |
+| --------- | ---------------------------------------------- |
+| `client/` | React 18 + TypeScript app, built with Vite     |
+| `server/` | Express + TypeScript API on MongoDB (Mongoose) |
+| `brand/`  | The logo mark (SVG and 512px PNG)              |
 
 ## Running locally
 
