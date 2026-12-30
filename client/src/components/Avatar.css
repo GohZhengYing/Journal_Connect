@@ -1,0 +1,18 @@
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: hsl(var(--avatar-hue) 70% 88%);
+  color: hsl(var(--avatar-hue) 55% 28%);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .avatar {
+    background: hsl(var(--avatar-hue) 35% 26%);
+    color: hsl(var(--avatar-hue) 70% 85%);
+  }
+}

@@ -1,0 +1,52 @@
+.settings {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.settings-demo {
+  margin-bottom: 20px;
+}
+
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.settings-section {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 16px 32px;
+  padding: 24px;
+}
+.settings-section-intro h2 {
+  font-size: 1.15rem;
+}
+.settings-section-intro p {
+  margin-top: 4px;
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+
+.settings-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.danger-zone {
+  border-color: color-mix(in srgb, var(--danger) 35%, var(--border));
+}
+.danger-zone h2 {
+  color: var(--danger);
+}
+
+@media (max-width: 720px) {
+  .settings-section {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+}

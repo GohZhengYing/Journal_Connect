@@ -1,0 +1,157 @@
+.auth {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.auth-brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 48px clamp(32px, 6vw, 80px);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 10%, rgb(255 255 255 / 0.18), transparent 40%),
+    linear-gradient(150deg, #f4a04e 0%, #d96a2c 50%, #a8441a 100%);
+  color: #fff8ef;
+}
+.auth-brand::after {
+  /* Faint ruled lines, like a journal page. */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, transparent 0 39px, rgb(255 255 255 / 0.07) 39px 40px);
+  pointer-events: none;
+}
+.auth-brand > * {
+  position: relative;
+  z-index: 1;
+}
+.auth-brand .logo {
+  color: #fff8ef;
+}
+.auth-brand .logo-mark {
+  /* The mark is orange too; a cream ring keeps it from melting into the panel. */
+  border-radius: 25%;
+  box-shadow:
+    0 0 0 2px rgb(255 248 239 / 0.85),
+    0 8px 20px rgb(80 30 0 / 0.3);
+  filter: none;
+}
+.auth-brand .logo-word em {
+  color: #fff8ef;
+}
+
+.auth-brand-copy h1 {
+  max-width: 14em;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.1;
+}
+.auth-brand-copy p {
+  max-width: 30em;
+  margin-top: 16px;
+  font-size: 1.05rem;
+  opacity: 0.92;
+}
+
+.auth-features {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 500;
+}
+.auth-features li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.auth-features svg {
+  flex: none;
+  padding: 7px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.16);
+}
+
+.auth-panel {
+  display: grid;
+  place-items: center;
+  padding: 40px 24px;
+}
+
+.auth-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 24px;
+  width: min(460px, 100%);
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+.auth-card > .tabs {
+  align-self: flex-start;
+}
+.auth-card h2 {
+  font-size: 1.6rem;
+}
+.auth-card h2 + p {
+  margin-top: 4px;
+}
+
+.auth-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.auth-switch {
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.link-button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+.link-button:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .auth {
+    grid-template-columns: 1fr;
+  }
+  .auth-brand {
+    gap: 20px;
+    padding: 28px 24px 32px;
+  }
+  .auth-brand-copy h1 {
+    font-size: 1.8rem;
+  }
+  .auth-features {
+    display: none;
+  }
+  .auth-panel {
+    place-items: start center;
+    padding: 24px 16px 48px;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-row {
+    grid-template-columns: 1fr;
+  }
+  .auth-card {
+    padding: 20px;
+  }
+}

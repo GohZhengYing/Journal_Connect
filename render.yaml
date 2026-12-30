@@ -1,0 +1,24 @@
+# Render Blueprint for the API. The web app is hosted on Netlify (see client/netlify.toml).
+# To use it, choose New > Blueprint in the Render dashboard and pick this repository.
+# Render asks for the values marked sync: false when the Blueprint is first created.
+services:
+  # The API
+  - type: web
+    name: journal-connect-api
+    runtime: node
+    rootDir: server
+    # devDependencies (TypeScript, type definitions) are needed to build.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      # The web app's Netlify URL, e.g. https://journal-connect.netlify.app
+      - key: CLIENT_ORIGIN
+        sync: false
+
