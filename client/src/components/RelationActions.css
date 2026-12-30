@@ -1,0 +1,10 @@
+.relation-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+.relation-buttons {
+  display: flex;
+  gap: 8px;
+}

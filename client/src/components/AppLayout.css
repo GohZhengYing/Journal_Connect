@@ -1,0 +1,143 @@
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: 1120px;
+  height: var(--nav-height);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.topbar-logo {
+  margin-right: auto;
+}
+.topbar-logo:hover {
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: 4px;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: background-color 0.15s, color 0.15s;
+}
+.nav-link:hover {
+  background: var(--surface-2);
+  color: var(--text);
+  text-decoration: none;
+}
+.nav-link.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.account-trigger {
+  display: grid;
+  padding: 2px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+.account-trigger:hover,
+.account-trigger[aria-expanded='true'] {
+  border-color: var(--accent);
+}
+.account-name {
+  font-weight: 600;
+}
+.account-username {
+  font-size: 0.85rem;
+}
+
+.demo-banner {
+  padding: 10px 20px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 0.9rem;
+  text-align: center;
+}
+.demo-banner a {
+  font-weight: 600;
+}
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.page-header p {
+  margin-top: 6px;
+}
+
+.page-narrow {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* Phones: the main links move to a tab bar along the bottom. */
+@media (max-width: 720px) {
+  /* backdrop-filter would make the header the containing block of the fixed tab bar. */
+  .topbar {
+    background: var(--bg);
+    backdrop-filter: none;
+  }
+  .nav {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 20;
+    justify-content: space-around;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+  .nav-link {
+    flex-direction: column;
+    gap: 2px;
+    height: auto;
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.72rem;
+  }
+  .nav-link.active {
+    background: transparent;
+  }
+  .nav-badge {
+    position: absolute;
+    top: 0;
+    right: 6px;
+  }
+  .page {
+    padding: 20px 16px calc(96px + env(safe-area-inset-bottom));
+  }
+}
